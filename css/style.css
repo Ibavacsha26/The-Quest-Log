@@ -1,0 +1,182 @@
+@font-face {
+    font-family: 'SoloLevel';
+    src: url('/fonts/SoloLevel.woff2') format('woff2'),
+        url('/fonts/SoloLevel.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --primary-bg: #0a0e17;
+    --secondary-bg: #101826;
+    --accent-blue: #00a8ff;
+    --accent-purple: #8c52ff;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --danger: #ff4757;
+    --success: #2ed573;
+    --warning: #ff9f43;
+    --border-radius: 4px;
+    --transition: all 0.3s ease;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+}
+.head{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 800px;
+    border: 2px solid #00aaff62;
+    border-radius: 10px;
+    padding: 0 30px;
+    background-color: var(--primary-bg);
+    box-shadow: 0 0 20px rgba(0, 162, 255, 0.566);
+    position: relative;
+    overflow: hidden;
+}
+
+.top-div {
+    height: 50px;
+    padding: 10px 20px;
+    margin-bottom: 10px;
+    
+}
+
+.logo{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.fa-duotone.fa-scroll {
+  color: var(--accent-blue);
+  font-size: 2em;
+}
+
+.top-heading{
+    font-family: 'SoloLevel', 'Cinzel', serif; /* custom + elegant fallback */
+    letter-spacing: 0.02em;
+    color: #e5eeffc2;
+    text-shadow:
+        0 0 10px rgba(96, 133, 255, 0.623),
+        0 0 24px rgba(64,105,255,0.35);
+    font-size: clamp(28px, 2.5vw, 56px);
+    -webkit-text-stroke: 1px rgba(22, 41, 104, 0.9);
+}
+
+.stats{ 
+    height: 50px;
+    background-color: var(--secondary-bg);
+    border-radius: var(--border-radius);
+    padding: 10px 20px;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.stat-value{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--accent-blue);
+}
+
+.stat-label{
+    font-size: 1.2em;
+    color: var(--text-secondary);
+}
+
+
+.todo-container{
+    width: 100%;
+    height: 200px;
+    background-color: var(--secondary-bg);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    margin: 10px 0;
+}
+
+.entry-area{
+    width: 100%;
+    background-color: white;
+}
+
+.selection-area{
+    width: 50%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: white;
+}
+
+#todo-input{ 
+    width: 100%;
+    border: 0.1px solid white;
+    border-radius: var(--border-radius);
+    background-color: var(--secondary-bg);
+    color: var(--text-secondary);
+    font-size: 1em;
+    transition: var(--transition);
+}
+
+input[type="date"], input[type="time"], select, button, #custom-category{
+    width: 20%;
+    padding: 5px 10px;
+    border: 0.1px solid #6a6a6acd;
+    border-radius: var(--border-radius);
+    background-color: var(--primary-bg);
+    color: var(--text-secondary);
+    font-size: 1em;
+    transition: var(--transition);
+}
+
+input[type="date"]:focus, input[type="time"]:focus, select:focus, button:focus, #custom-category:focus{
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 5px var(--accent-blue);
+}
+#custom-category:focus::placeholder {
+    color: transparent;
+}
+/* Hide the default mm/dd/yyyy text until user selects a date */
+input[type="date"]:invalid::-webkit-datetime-edit {
+    color: var(--text-secondary);
+}
+
+/* Style the calendar icon */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* makes icon white */
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* makes icon white */
+}
+
+.category-select{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+button:hover {
+    background-color: var(--accent-blue);
+    color: var(--text-primary);
+}

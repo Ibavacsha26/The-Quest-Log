@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,64 +9,114 @@
     <link rel="stylesheet" href="css/style.css">
     <link href="https://site-assets.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet">
 </head>
+
 <body>
     <div class="head">
-        <div class="top-div">
-            <div class="logo">
-                <i class="fa-duotone fa-solid fa-scroll"></i>
-                <h1 class="top-heading">DAILY QUEST</h1>
+        <div class="inner-head">
+            <div class="top-div">
+                <div class="logo">
+                    <i class="fa-duotone fa-solid fa-scroll"></i>
+                    <h1 class="glitch">
+                        <span aria-hidden="true">Daily Quest</span>
+                        Daily Quest
+                        <span aria-hidden="true">Daily Quest</span>
+                    </h1>
+                </div>
             </div>
-        </div>
 
-        <div class="stats">
-            <div class="stat-item">
-                <div class="stat-value">0</div>
-                <div class="stat-label">Total Quests</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-value">0</div>
-                <div class="stat-label">Completed Quests</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-value">0</div>
-                <div class="stat-label">Pending Quests</div>
-            </div>
-        </div>
-        <div class="todo-container">
-            <div class="entry-area">
-                <input type="text" id="todo-input" required>
-            </div>
-            <div class="selection-area"></div>
-                <div class="priority-select">
-                    <select name="priority" id="priority-select">
-                        <option id="no-priority" value="none" selected>Priority</option>
-                        <option id="low-priority" value="low">Low</option>
-                        <option id="medium-priority" value="medium">Medium</option>
-                        <option id="high-priority" value="high">High</option>
-                    </select>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Total Quests</div>
                 </div>
-                <div class="category-select">
-                    <select name="category" id="category-select">
-                        <option id="no-category" value="none" selected>Category</option>
-                        <option id="work-category" value="work">Work</option>
-                        <option id="personal-category" value="personal">Personal</option>
-                        <option id="other-category" value="other">Other</option>
-                    </select>
-                    <input type="text" id="custom-category" placeholder="Custom Category" style="display:none;">
+                <div class="stat-item">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Completed Quests</div>
                 </div>
-                <div class="date">
-                    <input type="date" id="due-date" required>
+                <div class="stat-item">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Pending Quests</div>
                 </div>
-                <div class="time">
-                    <input type="time" id="time" required>
-                </div>
-                <div class="add-btn">
-                    <button type="submit">+ Add Quest</button>
+            </div>
+
+            <div class="progressBar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <form>
+                <div class="todo-container">
+                    <div class="entry-area">
+                        <input type="text" id="todo-input" placeholder="Add a new quest" required>
+                    </div>
+                    <div class="selection-area">
+                        <div class="priority-select">
+                            <select name="priority" id="priority-select" required>
+                                <option id="no-priority" value="none" hidden>Priority</option>
+                                <option id="low-priority" value="low">Low</option>
+                                <option id="medium-priority" value="medium">Medium</option>
+                                <option id="high-priority" value="high">High</option>
+                            </select>
+                        </div>
+                        <div class="category-select">
+                            <select name="category" id="category-select" required>
+                                <option id="no-category" value="none" hidden>Category</option>
+                                <option id="work-category" value="work">Work</option>
+                                <option id="personal-category" value="personal">Personal</option>
+                                <option id="other-category" value="other">Other</option>
+                            </select>
+                            <input type="text" id="custom-category" placeholder="Custom Category" style="display:none;">
+                        </div>
+                        <div class="date">
+                            <input type="date" id="due-date" required>
+                        </div>
+                        <div class="time">
+                            <input type="time" id="time" required>
+                        </div>
+                        <div class="add-btn">
+                            <button type="button" class="button">
+                                <span class="button__text">Add Quest</span>
+                                <span class="button__icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                        viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round"
+                                        stroke-linecap="round" stroke="currentColor" height="24" fill="none"
+                                        class="svg">
+                                        <line y2="19" y1="5" x2="12" x1="12"></line>
+                                        <line y2="12" y1="12" x2="19" x1="5"></line>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </form>
+            <div class="filters">
+                <button class="filter-btn" data-filter="all">All Quests</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="overdue">Overdue</button>
+                <select id="filter-btn">
+                    <option value="none" hidden>Priority</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+                <select id="filter-btn">
+                    <option value="none" hidden>Category</option>
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            
+            <div class="task-list" id="taskList">
+                <!-- Tasks will be dynamically added here -->
+
+            </div>
+
         </div>
     </div>
 
     <script src="js/script.js"></script>
 </body>
+
 </html>

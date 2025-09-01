@@ -681,3 +681,16 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .task-list::-webkit-scrollbar-thumb:hover {
     background-color: var(--btn-hover);
 }
+
+.edit-btn.active-edit {
+    background-color: rgba(255, 159, 67, 0.3) !important;
+    border-color: #ff9f43 !important;
+    color: #ff9f43 !important;
+    box-shadow: 0 0 10px rgba(255, 159, 67, 0.4) !important;
+}
+
+.edit-btn.active-edit:hover {
+    background-color: #ff9f43 !important;
+    color: white !important;
+    transform: scale(1.05);
+}

@@ -155,6 +155,12 @@ class TaskManager {
     }
 
     editTask(id) {
+        // If we're already editing a different task, cancel that edit first
+        if (this.editingTaskId && this.editingTaskId !== id) {
+            this.cancelEdit();
+        }
+
+        // If clicking edit on the same task that's being edited, allow re-editing
         const task = this.tasks.find(task => task.id === id);
         if (!task) return;
 
@@ -181,8 +187,7 @@ class TaskManager {
         const button = document.querySelector('.button');
         const buttonText = button.querySelector('.button__text');
         buttonText.textContent = 'Save Changes';
-        button.style.backgroundColor = '#ff9f43';
-        button.style.borderColor = '#e17a00';
+        button.classList.add('editing-mode');
 
         // Scroll to form
         document.querySelector('.todo-container').scrollIntoView({ 
@@ -190,6 +195,8 @@ class TaskManager {
             block: 'center' 
         });
 
+        // Re-render tasks to show editing state
+        this.renderTasks();
         this.showNotification('Editing quest - make your changes and click Save', 'warning');
     }
 
@@ -263,8 +270,10 @@ class TaskManager {
         const button = document.querySelector('.button');
         const buttonText = button.querySelector('.button__text');
         buttonText.textContent = 'Add Quest';
-        button.style.backgroundColor = '';
-        button.style.borderColor = '';
+        button.classList.remove('editing-mode');
+        
+        // Re-render tasks to remove editing state
+        this.renderTasks();
     }
 
     deleteTask(id) {
@@ -384,9 +393,9 @@ class TaskManager {
                     </div>
                 </div>
                 <div class="task-actions">
-                    <button class="edit-btn" onclick="taskManager.editTask(${task.id})" 
-                            ${isEditing ? 'disabled' : ''} 
-                            title="Edit Quest">
+                    <button class="edit-btn ${isEditing ? 'active-edit' : ''}" 
+                            onclick="taskManager.editTask(${task.id})" 
+                            title="${isEditing ? 'Currently Editing' : 'Edit Quest'}">
                         <i class="fa fa-edit"></i>
                     </button>
                     <button class="delete-btn" onclick="taskManager.deleteTask(${task.id})" 
